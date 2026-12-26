@@ -1,0 +1,84 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "89ca679c6467f9421ab5219bb0b252e7690745441eab7b5f85a88bbf4069a7db",
+    "stateRoot": "sha256-ea1fabf3dabe47f6af8c1ee71b19a20562b280969024ccd03680c7e37a5ff493"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_2435f9c93497490c85298efb",
+    "createdAt": "2026-12-26T16:26:27.456Z",
+    "imageId": "skills",
+    "byteSha256": "89ca679c6467f9421ab5219bb0b252e7690745441eab7b5f85a88bbf4069a7db",
+    "stateRoot": "sha256-ea1fabf3dabe47f6af8c1ee71b19a20562b280969024ccd03680c7e37a5ff493",
+    "query": "spectrometer calibration",
+    "match": "none",
+    "hitCount": 0,
+    "durationMs": 12,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-ea1fabf3dabe47f6af8c1ee71b19a20562b280969024ccd03680c7e37a5ff493",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 8,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "spectrometer",
+              "phrase": false
+            },
+            {
+              "text": "calibration",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-1ea71793a69d2f325d62e762a98420eba13e5617be3029ccacd48991ec23a30d",
+      "hits": [],
+      "resultRoot": "sha256-1550f5087cd2a2f9196565737ca1b188ce75de6f4adf8cb8c501a7e2531c23c3"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-ea1fabf3dabe47f6af8c1ee71b19a20562b280969024ccd03680c7e37a5ff493",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-1ea71793a69d2f325d62e762a98420eba13e5617be3029ccacd48991ec23a30d",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-867c9c27d8b84996d0f0108e3d497791ca7621a1b40561b6292fa28846311be9"
+    },
+    "returned": []
+  }
+}

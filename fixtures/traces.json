@@ -1,0 +1,207 @@
+[
+  {
+    "id": "ack-zero",
+    "title": "Two acknowledgments, zero handoffs",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":false},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":false},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":false},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false}
+    ]
+  },
+  {
+    "id": "ack-one",
+    "title": "Two acknowledgments, one handoff",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false}
+    ]
+  },
+  {
+    "id": "ack-two",
+    "title": "Two acknowledgments, two handoffs",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":true},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":true},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":true}
+    ]
+  },
+  {
+    "id": "ack-unknown",
+    "title": "A release and beam pulse without an arrival",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":true},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":true},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false}
+    ]
+  },
+  {
+    "id": "ack-only",
+    "title": "Only the controller replied",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2}
+    ]
+  },
+  {
+    "id": "replayed",
+    "title": "The recorder retransmitted a beam reading and an acknowledgment",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"ack-2","kind":"ack","attempt":2}
+    ]
+  },
+  {
+    "id": "shuffled",
+    "title": "Arrival records delivered before release records",
+    "events": [
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"window","kind":"window","cycles":2,"complete":true}
+    ]
+  },
+  {
+    "id": "id-collision",
+    "title": "One beam event ID carries opposite values",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":false}
+    ]
+  },
+  {
+    "id": "double-slot",
+    "title": "Two arrival IDs compete for one cycle",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false},
+      {"id":"arrival-copy","kind":"arrival","cycle":1,"value":true}
+    ]
+  },
+  {
+    "id": "missing-negative",
+    "title": "The second cycle has no beam record",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false}
+    ]
+  },
+  {
+    "id": "missing-cycle",
+    "title": "The recorder omitted a whole cycle",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true}
+    ]
+  },
+  {
+    "id": "coverage-gap",
+    "title": "The recorder reports a gap despite full rows",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":false},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false}
+    ]
+  },
+  {
+    "id": "overrun",
+    "title": "A third cycle exceeds the declared window",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false},
+      {"id":"release-3","kind":"release","cycle":3,"value":true}
+    ]
+  },
+  {
+    "id": "two-windows",
+    "title": "Two manifests claim the same trace",
+    "events": [
+      {"id":"ack-1","kind":"ack","attempt":1},
+      {"id":"ack-2","kind":"ack","attempt":2},
+      {"id":"window","kind":"window","cycles":2,"complete":true},
+      {"id":"release-1","kind":"release","cycle":1,"value":true},
+      {"id":"beam-1","kind":"beam","cycle":1,"value":true},
+      {"id":"arrival-1","kind":"arrival","cycle":1,"value":true},
+      {"id":"release-2","kind":"release","cycle":2,"value":false},
+      {"id":"beam-2","kind":"beam","cycle":2,"value":false},
+      {"id":"arrival-2","kind":"arrival","cycle":2,"value":false},
+      {"id":"window-alt","kind":"window","cycles":3,"complete":true}
+    ]
+  }
+]
